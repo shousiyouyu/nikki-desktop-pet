@@ -1,29 +1,25 @@
-# 桌面暖喵 · nikki-desktop-pet
+# 桌面暖喵
 
-暖暖和大喵陪你敲键盘、使用鼠标的 Windows 桌宠。
+桌面暖喵是 Windows 10/11 桌面宠物，提供键鼠联动、输入统计、便利贴、待办提醒和自选模型聊天。本仓库公开主程序、安装器及构建工具的代码；当前源码版本为 2.0.0。
 
-## 下载与安装
+[下载安装包](https://github.com/shousiyouyu/nikki-desktop-pet/releases) · [安装与 API 配置指南](windows/安装指南.md)
 
-👉 [下载最新安装包和安装指南](https://github.com/shousiyouyu/nikki-desktop-pet/releases/latest)
+## 源码范围
 
-解压安装包，运行 `桌面暖喵安装程序.exe`。可通过“浏览…”选择安装位置，升级时保留本机个人数据。详细步骤见安装包中的 `安装指南.txt`。
+`windows/app/` 是桌宠主程序，`windows/installer/` 是离线安装器，`art-tools/` 是美术导出工具。`macos/` 保留原项目的 macOS 实现代码，与 Windows 2.0.0 安装包不是同一构建。
 
-## 功能
+仓库只包含代码。角色图像、字体、角色卡、资料库及构建产物没有公开；构建前需将有权使用的资源放到 `windows/app/assets/`，具体文件名见[资源清单](windows/app/assets/README.md)。
 
-- 暖暖和大喵、暖暖、大喵三种角色，手部和眼神跟随
-- 每日按键与鼠标点击统计、键位热力图、小时曲线
-- 键盘和鼠标可独立切换莓粉、桃红两种款式
-- 便利贴记事自动保存，待办支持设定时间和到时提醒
-- 自行配置模型接口、API 密钥、独立角色卡与限定资料库，聊天历史保存在本机
+## Windows 构建
 
-## 使用说明
+需要 Windows 10/11、.NET Framework 4.8，以及上述本地资源。在仓库根目录运行：
 
-适用系统：Windows 10、Windows 11。
+```powershell
+.\windows\build.ps1
+```
 
-聊天需要自行配置可用的模型服务和 API 密钥，安装包不提供共享密钥或模型额度。
+安装包、程序和指南将生成在 `windows/build/`。只编译主程序可运行 `.\windows\app\build.ps1`。安装器支持选择安装目录；用户设置保存在 `%LOCALAPPDATA%\KeycatDesktop`。
 
-程序运行时才会即时提醒待办；退出或关机期间错过的待办，会在下次启动时补提醒。
+## 代码许可与来源
 
-个人数据保存在 `%LOCALAPPDATA%\KeycatDesktop`。发布文件不包含作者的密钥、聊天历史、记事或统计数据。
-
-当前仓库用于发布 Windows 安装包与指南。
+本仓库代码沿用 [Keyboard Cat Desktop](https://github.com/liangcyprus855-ship-it/keyboard-cat-desktop) 的 [MIT 许可证](LICENSE)。角色形象、字体和其他未收入仓库的资源不在此代码许可范围内。
