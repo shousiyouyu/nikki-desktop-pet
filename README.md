@@ -23,3 +23,6 @@
 ## 代码许可与来源
 
 本仓库代码沿用 [Keyboard Cat Desktop](https://github.com/liangcyprus855-ship-it/keyboard-cat-desktop) 的 [MIT 许可证](LICENSE)。角色形象、字体和其他未收入仓库的资源不在此代码许可范围内。
+
+## 问题反馈
+有问题或改进建议请联系🐧：3093345021
